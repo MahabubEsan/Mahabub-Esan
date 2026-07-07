@@ -1,0 +1,194 @@
+/* Admin Dashboard Layout Stylesheet */
+
+:root {
+  --admin-card-bg: hsla(244, 20%, 6%, 0.7);
+}
+
+body.admin-body {
+  background: radial-gradient(circle at 10% 20%, hsla(263, 40%, 8%, 1) 0%, hsla(244, 24%, 3%, 1) 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Authentication Center Form Box */
+.login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 160px);
+  padding: var(--spacing-md);
+}
+
+.login-card {
+  background: var(--admin-card-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 0 40px hsla(263, 90%, 60%, 0.1);
+  border-radius: var(--radius-md);
+  width: 100%;
+  max-width: 420px;
+  padding: var(--spacing-xl);
+}
+
+/* Main Dashboard Panel Structure */
+.admin-header {
+  border-bottom: 1px solid var(--border-light);
+  background: hsla(244, 24%, 3%, 0.6);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: var(--spacing-sm) 0;
+}
+
+.admin-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dashboard-container {
+  max-width: 1100px;
+  margin: var(--spacing-xl) auto;
+  padding: 0 var(--spacing-md);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--spacing-lg);
+}
+
+@media (max-width: 850px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* CMS Editor Form Elements */
+.editor-card {
+  background: var(--admin-card-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-lg);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+.input-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-group {
+  margin-bottom: var(--spacing-md);
+}
+
+/* Custom Editor Area styling override for Quill editor */
+.editor-container {
+  background: hsla(244, 24%, 2%, 0.5);
+  border: 1px solid var(--border-light) !important;
+  border-radius: 4px;
+  color: var(--text-main);
+  min-height: 350px;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.05rem;
+}
+
+.ql-toolbar {
+  background: hsla(244, 20%, 8%, 0.8) !important;
+  border-color: var(--border-light) !important;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+
+.ql-toolbar button .ql-stroke {
+  stroke: var(--text-muted) !important;
+}
+
+.ql-toolbar button .ql-fill {
+  fill: var(--text-muted) !important;
+}
+
+.ql-toolbar button:hover .ql-stroke,
+.ql-toolbar button.ql-active .ql-stroke {
+  stroke: var(--secondary) !important;
+}
+
+.ql-toolbar button:hover .ql-fill,
+.ql-toolbar button.ql-active .ql-fill {
+  fill: var(--secondary) !important;
+}
+
+.ql-container {
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+.ql-editor.ql-blank::before {
+  color: var(--text-dark) !important;
+  font-style: normal !important;
+}
+
+/* Toast Alerts */
+.toast-msg {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  background: var(--admin-card-bg);
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  color: #fff;
+  font-size: 0.95rem;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toast-msg.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast-msg.success {
+  border-color: var(--secondary-glow);
+  box-shadow: 0 0 20px hsla(187, 92%, 46%, 0.15);
+}
+
+.toast-msg.error {
+  border-color: rgba(239, 68, 68, 0.4);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.15);
+}
+
+/* Custom Font Size Dropdown Options style overlays */
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value]::before {
+  content: attr(data-value) !important;
+}
+
+.ql-snow .ql-picker.ql-size .ql-picker-label:not([data-value])::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item:not([data-value])::before {
+  content: '16px (Normal)' !important;
+}
+
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="16px"]::before {
+  content: '16px (Normal)' !important;
+}
+
+.ql-snow .ql-picker.ql-size {
+  width: 110px !important;
+}
+

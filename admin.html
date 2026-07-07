@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Mahabub Esan Blog Manager</title>
+
+  <!-- Global & Component Stylesheet bindings -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/admin-style.css">
+
+  <!-- Quill Rich Text Editor CSS CDN -->
+  <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%237C3AED%22/><circle cx=%2265%22 cy=%2235%22 r=%2210%22 fill=%22%2306B6D4%22/></svg>">
+</head>
+<body class="admin-body">
+
+  <!-- Authentication Panel wrapper (Login screen) -->
+  <div id="auth-panel" class="login-container">
+    <div class="login-card slide-right">
+      <div class="text-center" style="margin-bottom: var(--spacing-md);">
+        <span class="logo-dot" style="display: inline-block; margin-bottom: var(--spacing-xs);"></span>
+        <h2 style="font-size: 1.6rem; margin-bottom: 4px;">Admin Portal</h2>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">Enter credentials to publish blog updates.</p>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="input-label" for="username">Username</label>
+          <input type="text" id="username" class="input-field" placeholder="Username" required style="width: 100%;">
+        </div>
+        <div class="form-group" style="margin-bottom: var(--spacing-lg);">
+          <label class="input-label" for="password">Password</label>
+          <input type="password" id="password" class="input-field" placeholder="••••••••" required style="width: 100%;">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Log In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard Panel wrapper (Blogging Panel) -->
+  <div id="dashboard-panel" style="display: none;">
+    
+    <!-- Sticky Admin Header Navigation -->
+    <header class="admin-header">
+      <div class="container admin-header-flex">
+        <div class="logo">
+          <span class="logo-dot"></span> Blog Console
+        </div>
+        <div style="display: flex; gap: var(--spacing-sm); align-items: center;">
+          <a href="/blog.html" target="_blank" style="color: var(--secondary); font-size: 0.9rem; font-weight: bold; text-decoration: underline;">View Live Blog</a>
+          <button onclick="handleLogout()" class="btn btn-secondary" style="padding: 6px 14px; font-size: 0.85rem;">Log Out</button>
+        </div>
+      </div>    <div class="dashboard-container slide-up">
+      
+      <!-- Section Toggle Tabs -->
+      <div style="display: flex; gap: var(--spacing-sm); margin-bottom: var(--spacing-md); border-bottom: 1px solid var(--border-light); padding-bottom: var(--spacing-sm);">
+        <button id="tab-btn-blog" onclick="switchSection('blog')" class="btn btn-primary" style="padding: 6px 16px; font-size: 0.85rem;">Write Blog Article</button>
+        <button id="tab-btn-photo" onclick="switchSection('photo')" class="btn btn-secondary" style="padding: 6px 16px; font-size: 0.85rem;">Upload Photography</button>
+        <button id="tab-btn-cv" onclick="switchSection('cv')" class="btn btn-secondary" style="padding: 6px 16px; font-size: 0.85rem;">Upload CV</button>
+      </div>
+
+      <!-- Blog Editor View Grid -->
+      <div class="dashboard-grid" id="blog-editor-view">
+        <!-- Left Column: Core Blog Post Parameters -->
+        <main class="editor-card">
+          <h2 style="font-size: 1.4rem; margin-bottom: var(--spacing-md); color: var(--text-main); border-bottom: 1px solid var(--border-light); padding-bottom: 6px;">New Blog Article</h2>
+          
+          <div class="form-group">
+            <label class="input-label" for="post-headline">H1 Headline</label>
+            <input type="text" id="post-headline" class="input-field" placeholder="How to rank crypto website on google in 2026 (SEO Checklist)" required style="width: 100%; font-size: 1.15rem;" oninput="suggestSEOParams(this.value)">
+          </div>
+
+          <div class="form-group">
+            <label class="input-label" for="post-slug">Clean URL Slug</label>
+            <input type="text" id="post-slug" class="input-field" placeholder="how-to-rank-crypto-website" required style="width: 100%; font-family: monospace;">
+          </div>
+
+          <div class="form-group">
+            <label class="input-label">Article Body Content</label>
+            <div id="editor-wrapper">
+              <div id="editor-container" class="editor-container"></div>
+            </div>
+          </div>
+        </main>
+
+        <!-- Right Column: SEO Metadata Parameters -->
+        <aside style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+          <div class="editor-card">
+            <h2 style="font-size: 1.25rem; margin-bottom: var(--spacing-md); color: var(--text-main); border-bottom: 1px solid var(--border-light); padding-bottom: 6px;">SEO Metadata</h2>
+
+            <div class="form-group">
+              <label class="input-label" for="seo-title">Meta Title Tag</label>
+              <input type="text" id="seo-title" class="input-field" placeholder="SEO Title Tag" required style="width: 100%;">
+              <span id="title-char-count" style="font-size: 0.75rem; color: var(--text-dark); margin-top: 4px; display: block;">Suggested length: 50-60 characters (0 typed)</span>
+            </div>
+
+            <div class="form-group">
+              <label class="input-label" for="seo-desc">Meta Description</label>
+              <textarea id="seo-desc" class="input-field" placeholder="Meta description shown in search results..." required style="width: 100%; min-height: 90px; resize: vertical;" oninput="updateDescCounter(this.value)"></textarea>
+              <span id="desc-char-count" style="font-size: 0.75rem; color: var(--text-dark); margin-top: 4px; display: block;">Suggested length: 120-155 characters (0 typed)</span>
+            </div>
+
+            <div class="form-group">
+              <label class="input-label" for="post-category">Category Badge</label>
+              <div style="display: flex; gap: 8px;">
+                <select id="post-category" class="input-field" style="flex-grow: 1; cursor: pointer;">
+                  <!-- Loaded dynamically -->
+                </select>
+                <button type="button" onclick="addNewCategory('blog')" class="btn btn-secondary" style="padding: 0 var(--spacing-sm); font-size: 0.8rem; font-weight: bold; flex-shrink: 0;">+</button>
+              </div>
+            </div>
+
+            <button onclick="publishArticle()" class="btn btn-primary" id="btn-publish" style="width: 100%; justify-content: center; margin-top: var(--spacing-md); font-size: 1rem;">Publish Live Post</button>
+          </div>
+
+          <!-- SEO Quick Tips Card -->
+          <div class="editor-card" style="border-color: var(--border-glow); background: hsla(263, 90%, 60%, 0.01);">
+            <h3 style="font-size: 1rem; margin-bottom: var(--spacing-sm); color: var(--primary);">SEO Integrity Checklist</h3>
+            <ul style="font-size: 0.85rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px; padding-left: 14px; list-style-type: disc;">
+              <li>Specify H2 & H3 tags in your body editor content to maintain topical heading hierarchies.</li>
+              <li>Include your primary keyword in the URL slug and early in the first paragraph.</li>
+              <li>Keep the Meta Description under 155 characters to avoid text truncation in Google.</li>
+              <li>Sitemap.xml and blog index pages will update automatically on publication.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Photography Editor View Grid -->
+      <div class="dashboard-grid" id="photo-editor-view" style="display: none;">
+        <!-- Left Column: Core Photo Parameters & Story Content -->
+        <main class="editor-card">
+          <h2 style="font-size: 1.4rem; margin-bottom: var(--spacing-md); color: var(--text-main); border-bottom: 1px solid var(--border-light); padding-bottom: 6px;">New Gallery Photo & Story</h2>
+          
+          <div class="form-group">
+            <label class="input-label" for="photo-title">H1 Headline / Photo Title</label>
+            <input type="text" id="photo-title" class="input-field" placeholder="e.g. Silent Sunrise" required style="width: 100%; font-size: 1.15rem;" oninput="suggestPhotoSEOParams(this.value)">
+          </div>
+
+          <div class="form-group">
+            <label class="input-label" for="photo-slug">Clean URL Slug</label>
+            <input type="text" id="photo-slug" class="input-field" placeholder="e.g. silent-sunrise" required style="width: 100%; font-family: monospace;">
+          </div>
+
+          <div class="form-group">
+            <label class="input-label" for="photo-desc">Context Caption (Brief Summary)</label>
+            <input type="text" id="photo-desc" class="input-field" placeholder="e.g. Misty mountain ranges during early dawn" required style="width: 100%;">
+          </div>
+
+          <div class="form-group">
+            <label class="input-label" for="photo-alt">Feature Image Alt Tag (for SEO)</label>
+            <input type="text" id="photo-alt" class="input-field" placeholder="e.g. Misty mountains at sunrise - Landscape Photography by Mahabub Esan" required style="width: 100%;">
+          </div>
+
+          <div class="form-group">
+            <label class="input-label" for="photo-file">Select Feature Image File</label>
+            <input type="file" id="photo-file" class="input-field" accept="image/*" required style="width: 100%;" onchange="previewSelectedPhoto(this)">
+            <span style="font-size: 0.8rem; color: var(--text-dark); margin-top: 4px; display: block;">Supports png, jpg, jpeg, svg, etc.</span>
+          </div>
+
+          <!-- Preview image placeholder -->
+          <div id="image-preview-box" style="display: none; margin-top: var(--spacing-md); max-width: 380px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); padding: var(--spacing-xs); background: hsla(244, 24%, 2%, 0.5);">
+            <span class="input-label" style="font-size: 0.8rem; margin-bottom: 4px;">Image Preview:</span>
+            <img id="photo-preview-img" src="" alt="Selected Preview" style="width: 100%; border-radius: 4px; display: block; object-fit: contain; max-height: 250px;">
+          </div>
+
+          <div class="form-group" style="margin-top: var(--spacing-md);">
+            <label class="input-label">Photography Story / Article Content</label>
+            <div id="photo-editor-wrapper">
+              <div id="photo-editor-container" class="editor-container"></div>
+            </div>
+          </div>
+        </main>
+
+        <!-- Right Column: Settings, SEO Metadata, and Submit -->
+        <aside style="display: flex; flex-direction: column; gap: var(--spacing-md);">
+          
+          <!-- Gallery category settings -->
+          <div class="editor-card">
+            <h2 style="font-size: 1.25rem; margin-bottom: var(--spacing-md); color: var(--text-main); border-bottom: 1px solid var(--border-light); padding-bottom: 6px;">Gallery Settings</h2>
+            
+            <div class="form-group">
+              <label class="input-label" for="photo-category">Filter Category</label>
+              <div style="display: flex; gap: 8px;">
+                <select id="photo-category" class="input-field" style="flex-grow: 1; cursor: pointer;">
+                  <!-- Loaded dynamically -->
+                </select>
+                <button type="button" onclick="addNewCategory('photo')" class="btn btn-secondary" style="padding: 0 var(--spacing-sm); font-size: 0.8rem; font-weight: bold; flex-shrink: 0;">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo SEO Metadata card -->
+          <div class="editor-card">
+            <h2 style="font-size: 1.25rem; margin-bottom: var(--spacing-md); color: var(--text-main); border-bottom: 1px solid var(--border-light); padding-bottom: 6px;">SEO Metadata</h2>
+
+            <div class="form-group">
+              <label class="input-label" for="photo-seo-title">Meta Title Tag</label>
+              <input type="text" id="photo-seo-title" class="input-field" placeholder="SEO Title Tag" required style="width: 100%;">
+              <span id="photo-title-char-count" style="font-size: 0.75rem; color: var(--text-dark); margin-top: 4px; display: block;">Suggested length: 50-60 characters (0 typed)</span>
+            </div>
+
+            <div class="form-group">
+              <label class="input-label" for="photo-seo-desc">Meta Description</label>
+              <textarea id="photo-seo-desc" class="input-field" placeholder="Meta description shown in search results..." required style="width: 100%; min-height: 90px; resize: vertical;" oninput="updatePhotoDescCounter(this.value)"></textarea>
+              <span id="photo-desc-char-count" style="font-size: 0.75rem; color: var(--text-dark); margin-top: 4px; display: block;">Suggested length: 120-155 characters (0 typed)</span>
+            </div>
+
+            <button onclick="uploadPhotography()" class="btn btn-primary" id="btn-upload-photo" style="width: 100%; justify-content: center; margin-top: var(--spacing-md); font-size: 1rem;">Publish Photo Story</button>
+          </div>
+
+          <!-- Help Tips Card -->
+          <div class="editor-card" style="border-color: var(--border-glow); background: hsla(263, 90%, 60%, 0.01);">
+            <h3 style="font-size: 1rem; margin-bottom: var(--spacing-sm); color: var(--primary);">Photography Upload Tips</h3>
+            <ul style="font-size: 0.85rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px; padding-left: 14px; list-style-type: disc;">
+              <li>Fulfill the Image Alt tag with descriptive parameters to enhance image SEO indexing.</li>
+              <li>Structure your story body text using sub-headers (H2/H3) for better topical readability.</li>
+              <li>A dedicated details story page will automatically generate inside the /photography folder.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <!-- CV Editor View Grid -->
+      <div class="dashboard-grid" id="cv-editor-view" style="display: none; max-width: 600px; margin: var(--spacing-lg) auto 0;">
+        <main class="editor-card" style="width: 100%;">
+          <h2 style="font-size: 1.4rem; margin-bottom: var(--spacing-md); color: var(--text-main); border-bottom: 1px solid var(--border-light); padding-bottom: 6px;">Upload Professional CV (PDF)</h2>
+          
+          <div class="form-group" style="margin-top: var(--spacing-md);">
+            <label class="input-label" for="cv-file">Select PDF Resume File</label>
+            <input type="file" id="cv-file" class="input-field" accept=".pdf" style="width: 100%; cursor: pointer; padding: 12px 14px;">
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 8px;">Upload your CV in PDF format. This will instantly replace the file at <code>/assets/Mahabub_Esan_CV.pdf</code> for live client downloads.</p>
+          </div>
+
+          <button onclick="uploadCV()" class="btn btn-primary" id="btn-upload-cv" style="width: 100%; justify-content: center; margin-top: var(--spacing-md); font-size: 1rem;">Upload & Replace CV</button>
+        </main>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification Overlay -->
+  <div id="toast" class="toast-msg">
+    <span id="toast-text">Toast Message</span>
+  </div>
+
+  <!-- Quill Rich Text Editor Script CDN -->
+  <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+
+  <script>
+    let quillEditor = null;
+    let photoQuillEditor = null;
+
+    // Switch between Blog, Photo, and CV sections
+    function switchSection(section) {
+      const blogBtn = document.getElementById('tab-btn-blog');
+      const photoBtn = document.getElementById('tab-btn-photo');
+      const cvBtn = document.getElementById('tab-btn-cv');
+      const blogView = document.getElementById('blog-editor-view');
+      const photoView = document.getElementById('photo-editor-view');
+      const cvView = document.getElementById('cv-editor-view');
+
+      blogBtn.className = 'btn btn-secondary';
+      photoBtn.className = 'btn btn-secondary';
+      cvBtn.className = 'btn btn-secondary';
+      blogView.style.display = 'none';
+      photoView.style.display = 'none';
+      cvView.style.display = 'none';
+
+      blogBtn.style.padding = '6px 16px';
+      photoBtn.style.padding = '6px 16px';
+      cvBtn.style.padding = '6px 16px';
+
+      if (section === 'blog') {
+        blogView.style.display = 'grid';
+        blogBtn.className = 'btn btn-primary';
+      } else if (section === 'photo') {
+        photoView.style.display = 'grid';
+        photoBtn.className = 'btn btn-primary';
+      } else if (section === 'cv') {
+        cvView.style.display = 'grid';
+        cvBtn.className = 'btn btn-primary';
+      }
+    }
+
+    // Submit CV upload
+    function uploadCV() {
+      const fileInput = document.getElementById('cv-file');
+      const btn = document.getElementById('btn-upload-cv');
+
+      if (!fileInput.files || !fileInput.files[0]) {
+        return showToast("Please select a PDF CV file to upload.", "error");
+      }
+
+      const file = fileInput.files[0];
+      if (file.type !== "application/pdf") {
+        return showToast("Only PDF files are supported.", "error");
+      }
+
+      btn.disabled = true;
+      btn.innerText = "Uploading CV...";
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const payload = {
+          base64: e.target.result
+        };
+
+        fetch('/api/upload-cv', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        })
+        .then(res => res.json())
+        .then(data => {
+          btn.disabled = false;
+          btn.innerText = "Upload & Replace CV";
+          if (data.success) {
+            showToast("CV PDF uploaded and replaced successfully!", "success");
+            fileInput.value = '';
+          } else {
+            showToast(data.error || "Failed to upload CV.", "error");
+          }
+        })
+        .catch(err => {
+          btn.disabled = false;
+          btn.innerText = "Upload & Replace CV";
+          showToast("Network error uploading CV.", "error");
+        });
+      };
+
+      reader.onerror = function() {
+        btn.disabled = false;
+        btn.innerText = "Upload & Replace CV";
+        showToast("Error reading file binary.", "error");
+      };
+
+      reader.readAsDataURL(file);
+    }
+
+    // Preview photo client-side
+    function previewSelectedPhoto(input) {
+      const previewBox = document.getElementById('image-preview-box');
+      const previewImg = document.getElementById('photo-preview-img');
+      
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          previewImg.src = e.target.result;
+          previewBox.style.display = 'block';
+        }
+        reader.readAsDataURL(input.files[0]);
+      } else {
+        previewBox.style.display = 'none';
+      }
+    }
+
+    // Submit upload photography
+    function uploadPhotography() {
+      const title = document.getElementById('photo-title').value;
+      const description = document.getElementById('photo-desc').value;
+      const category = document.getElementById('photo-category').value;
+      const alt = document.getElementById('photo-alt').value;
+      const slug = document.getElementById('photo-slug').value;
+      const seoTitle = document.getElementById('photo-seo-title').value;
+      const fileInput = document.getElementById('photo-file');
+      const btn = document.getElementById('btn-upload-photo');
+      const content = photoQuillEditor.root.innerHTML;
+
+      if (!title || !description || !category || !alt || !slug || !seoTitle || !fileInput.files || !fileInput.files[0] || !content || content === '<p><br></p>') {
+        return showToast("Please fill out all fields, write content, and select an image file.", "error");
+      }
+
+      btn.disabled = true;
+      btn.innerText = "Publishing photo story...";
+
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+      
+      reader.onload = function(e) {
+        const payload = {
+          title: title,
+          description: description,
+          category: category,
+          filename: file.name,
+          base64: e.target.result,
+          alt: alt,
+          seoTitle: seoTitle,
+          slug: slug,
+          content: content
+        };
+
+        fetch('/api/upload-photo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+        .then(res => res.json())
+        .then(data => {
+          btn.disabled = false;
+          btn.innerText = "Publish Photo Story";
+
+          if (data.success) {
+            showToast("Photography Story published successfully!", "success");
+            
+            // Clear inputs
+            document.getElementById('photo-title').value = '';
+            document.getElementById('photo-slug').value = '';
+            document.getElementById('photo-desc').value = '';
+            document.getElementById('photo-alt').value = '';
+            document.getElementById('photo-seo-title').value = '';
+            document.getElementById('photo-seo-desc').value = '';
+            fileInput.value = '';
+            photoQuillEditor.setContents([]);
+            document.getElementById('image-preview-box').style.display = 'none';
+
+            // Reset char counts
+            updateCounter('photo-title-char-count', 0, 50, 60, "Suggested length: 50-60 characters");
+            updateCounter('photo-desc-char-count', 0, 120, 155, "Suggested length: 120-155 characters");
+          } else {
+            showToast(data.error || "Publish failed.", "error");
+          }
+        })
+        .catch(err => {
+          btn.disabled = false;
+          btn.innerText = "Publish Photo Story";
+          showToast("Network error publishing story.", "error");
+        });
+      };
+
+      reader.onerror = function() {
+        btn.disabled = false;
+        btn.innerText = "Publish Photo Story";
+        showToast("Error reading file binary.", "error");
+      };
+
+      reader.readAsDataURL(file);
+    }
+
+    // Load and populate categories in dropdown selects
+    function loadCategories() {
+      fetch('/api/categories')
+        .then(res => res.json())
+        .then(data => {
+          // Populate blog select
+          const blogSelect = document.getElementById('post-category');
+          if (blogSelect) {
+            blogSelect.innerHTML = '';
+            data.blogCategories.forEach(cat => {
+              const opt = document.createElement('option');
+              opt.value = cat;
+              opt.textContent = cat;
+              blogSelect.appendChild(opt);
+            });
+          }
+
+          // Populate photo select
+          const photoSelect = document.getElementById('photo-category');
+          if (photoSelect) {
+            photoSelect.innerHTML = '';
+            data.photoCategories.forEach(cat => {
+              const opt = document.createElement('option');
+              opt.value = cat;
+              opt.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+              photoSelect.appendChild(opt);
+            });
+          }
+        })
+        .catch(err => {
+          showToast("Failed to fetch dynamic categories.", "error");
+        });
+    }
+
+    // Add a custom category
+    function addNewCategory(type) {
+      const name = prompt(`Enter new custom ${type === 'blog' ? 'Blog' : 'Photography'} category name:`);
+      if (!name || name.trim() === '') return;
+
+      fetch('/api/add-category', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: type, name: name.trim() })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          showToast("Category added successfully!", "success");
+          loadCategories();
+        } else {
+          showToast(data.error || "Failed to add category.", "error");
+        }
+      })
+      .catch(err => {
+        showToast("Error adding category.", "error");
+      });
+    }
+
+    // Run auth check on page load
+    document.addEventListener("DOMContentLoaded", () => {
+      checkAuthStatus();
+    });
+
+    // Check session validity
+    function checkAuthStatus() {
+      fetch('/api/check-auth')
+        .then(res => res.json())
+        .then(data => {
+          if (data.authenticated) {
+            document.getElementById('auth-panel').style.display = 'none';
+            document.getElementById('dashboard-panel').style.display = 'block';
+            initQuill();
+            loadCategories();
+          } else {
+            document.getElementById('auth-panel').style.display = 'flex';
+            document.getElementById('dashboard-panel').style.display = 'none';
+          }
+        })
+        .catch(err => {
+          showToast("Failed connection to local server.", "error");
+        });
+    }
+
+    // Initialize Quill Editor
+    function initQuill() {
+      if (quillEditor) return; // Prevent duplicate instances
+      
+      // Whitelist custom font sizes to be rendered inline in style attribute
+      const Size = Quill.import('attributors/style/size');
+      Size.whitelist = ['12px', '14px', '16px', '18px', '20px', '24px', '28px', '32px', '36px', '40px'];
+      Quill.register(Size, true);
+
+      quillEditor = new Quill('#editor-container', {
+        theme: 'snow',
+        placeholder: 'Compose your article content here (use Heading dropdown, color styling, and image/video tools)...',
+        modules: {
+          toolbar: [
+            [{ 'header': [1, 2, 3, 4, 5, 6, false] }, { 'size': ['12px', '14px', '16px', '18px', '20px', '24px', '28px', '32px', '36px', '40px'] }],
+            ['bold', 'italic', 'underline', 'strike'],
+            [{ 'color': [] }, { 'background': [] }],
+            [{ 'script': 'sub'}, { 'script': 'super' }],
+            [{ 'list': 'ordered'}, { 'list': 'bullet' }, { 'indent': '-1'}, { 'indent': '+1' }],
+            [{ 'align': [] }],
+            ['blockquote', 'code-block', 'link', 'image', 'video'],
+            ['clean']
+          ]
+        }
+      });
+
+      photoQuillEditor = new Quill('#photo-editor-container', {
+        theme: 'snow',
+        placeholder: 'Compose your photography project story here (locations, cameras used, configurations)...',
+        modules: {
+          toolbar: [
+            [{ 'header': [1, 2, 3, 4, 5, 6, false] }, { 'size': ['12px', '14px', '16px', '18px', '20px', '24px', '28px', '32px', '36px', '40px'] }],
+            ['bold', 'italic', 'underline', 'strike'],
+            [{ 'color': [] }, { 'background': [] }],
+            [{ 'script': 'sub'}, { 'script': 'super' }],
+            [{ 'list': 'ordered'}, { 'list': 'bullet' }, { 'indent': '-1'}, { 'indent': '+1' }],
+            [{ 'align': [] }],
+            ['blockquote', 'code-block', 'link', 'image', 'video'],
+            ['clean']
+          ]
+        }
+      });
+    }
+
+    // Auto-generate URL slug and Meta Title as they type
+    function suggestSEOParams(headline) {
+      // 1. Suggest Title
+      const titleInput = document.getElementById('seo-title');
+      if (headline) {
+        titleInput.value = `${headline} | Mahabub Esan`;
+        updateCounter('title-char-count', titleInput.value.length, 50, 60, "Suggested length: 50-60 characters");
+      } else {
+        titleInput.value = '';
+      }
+
+      // 2. Suggest URL Slug
+      const slugInput = document.getElementById('post-slug');
+      const cleanSlug = headline
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, '') // remove special chars
+        .replace(/\s+/g, '-')          // replace spaces with hyphens
+        .replace(/-+/g, '-');         // remove duplicate hyphens
+      slugInput.value = cleanSlug;
+    }
+
+    // Auto-generate URL slug and Meta Title as they type (for photography)
+    function suggestPhotoSEOParams(headline) {
+      // 1. Suggest Title
+      const titleInput = document.getElementById('photo-seo-title');
+      if (headline) {
+        titleInput.value = `${headline} | Photography by Mahabub Esan`;
+        updateCounter('photo-title-char-count', titleInput.value.length, 50, 60, "Suggested length: 50-60 characters");
+      } else {
+        titleInput.value = '';
+      }
+
+      // 2. Suggest URL Slug
+      const slugInput = document.getElementById('photo-slug');
+      const cleanSlug = headline
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, '') // remove special chars
+        .replace(/\s+/g, '-')          // replace spaces with hyphens
+        .replace(/-+/g, '-');         // remove duplicate hyphens
+      slugInput.value = cleanSlug;
+      
+      // 3. Suggest Alt tag
+      const altInput = document.getElementById('photo-alt');
+      if (headline) {
+        altInput.value = `${headline} - Photography by Mahabub Esan`;
+      } else {
+        altInput.value = '';
+      }
+    }
+
+    // Character counter helpers
+    document.getElementById('seo-title').addEventListener('input', function() {
+      updateCounter('title-char-count', this.value.length, 50, 60, "Suggested length: 50-60 characters");
+    });
+
+    document.getElementById('photo-seo-title').addEventListener('input', function() {
+      updateCounter('photo-title-char-count', this.value.length, 50, 60, "Suggested length: 50-60 characters");
+    });
+
+    function updateDescCounter(desc) {
+      updateCounter('desc-char-count', desc.length, 120, 155, "Suggested length: 120-155 characters");
+    }
+
+    function updatePhotoDescCounter(desc) {
+      updateCounter('photo-desc-char-count', desc.length, 120, 155, "Suggested length: 120-155 characters");
+    }
+
+    function updateCounter(elementId, length, min, max, baseText) {
+      const span = document.getElementById(elementId);
+      if (length >= min && length <= max) {
+        span.style.color = 'var(--secondary)';
+        span.textContent = `${baseText} (${length} typed - Good)`;
+      } else if (length > max) {
+        span.style.color = 'rgba(239, 68, 68, 0.8)';
+        span.textContent = `${baseText} (${length} typed - Too Long)`;
+      } else {
+        span.style.color = 'var(--text-dark)';
+        span.textContent = `${baseText} (${length} typed)`;
+      }
+    }
+
+    // Authenticate user login
+    function handleLogin(e) {
+      e.preventDefault();
+      const usernameInput = document.getElementById('username').value;
+      const passwordInput = document.getElementById('password').value;
+
+      fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: usernameInput, password: passwordInput })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.success) {
+          showToast("Access Granted. Initializing console...", "success");
+          setTimeout(() => {
+            checkAuthStatus();
+          }, 800);
+        } else {
+          showToast(data.error || "Incorrect login credentials.", "error");
+        }
+      })
+      .catch(err => {
+        showToast("Error communicating with local server API.", "error");
+      });
+    }
+
+    // Terminate auth session
+    function handleLogout() {
+      fetch('/api/logout')
+        .then(() => {
+          showToast("Session closed.", "success");
+          checkAuthStatus();
+        });
+    }
+
+    // Publish post payload
+    function publishArticle() {
+      const btn = document.getElementById('btn-publish');
+      
+      const headline = document.getElementById('post-headline').value;
+      const slug = document.getElementById('post-slug').value;
+      const title = document.getElementById('seo-title').value;
+      const description = document.getElementById('seo-desc').value;
+      const category = document.getElementById('post-category').value;
+      const content = quillEditor.root.innerHTML;
+
+      // Basic validation
+      if (!headline || !slug || !title || !description || !content || quillEditor.getText().trim() === '') {
+        return showToast("Please fulfill all parameters and write post content.", "error");
+      }
+
+      btn.disabled = true;
+      btn.innerText = "Generating File...";
+
+      fetch('/api/publish', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, description, category, slug, headline, content })
+      })
+      .then(res => res.json())
+      .then(data => {
+        btn.disabled = false;
+        btn.innerText = "Publish Live Post";
+
+        if (data.success) {
+          showToast("Article published successfully!", "success");
+          // Reset form fields
+          document.getElementById('post-headline').value = '';
+          document.getElementById('post-slug').value = '';
+          document.getElementById('seo-title').value = '';
+          document.getElementById('seo-desc').value = '';
+          quillEditor.setContents([]);
+          
+          setTimeout(() => {
+            window.open(data.url, '_blank');
+          }, 1500);
+        } else {
+          showToast(data.error || "Server publish failure.", "error");
+        }
+      })
+      .catch(err => {
+        btn.disabled = false;
+        btn.innerText = "Publish Live Post";
+        showToast("API server publishing error.", "error");
+      });
+    }
+
+    // Floating notification helper
+    function showToast(message, type = "success") {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-text');
+      
+      toast.className = `toast-msg ${type} show`;
+      text.innerText = message;
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>

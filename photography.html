@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Metadata -->
+  <title>Photography Portfolio | Mahabub Esan - Minimal Visual Stories</title>
+  <meta name="description" content="Explore the minimal photography portfolio of Mahabub Esan. Capturing urban streetscapes, tranquil landscapes, and cinematic portraits through a minimalist lens.">
+  <meta name="keywords" content="minimal photography, street photography, landscape photography, portrait photography, Mahabub Esan art">
+  <link rel="canonical" href="https://mahabubesan.carrd.co/photography.html">
+
+  <!-- Style Bindings -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%237C3AED%22/><circle cx=%2265%22 cy=%2235%22 r=%2210%22 fill=%22%2306B6D4%22/></svg>">
+</head>
+<body>
+
+  <!-- Screen Reader Skip Navigation Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo" id="logo-photo" aria-label="Mahabub Esan Home">
+        <span class="logo-dot"></span> Mahabub Esan
+      </a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link" id="nav-home">Home</a></li>
+          <li><a href="about.html" class="nav-link" id="nav-about">About Me</a></li>
+          <li><a href="blog.html" class="nav-link" id="nav-blog">Blog</a></li>
+          <li><a href="photography.html" class="nav-link active" id="nav-photography">Photography</a></li>
+          <li><a href="contact.html" class="nav-link" id="nav-contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="contact.html" class="btn btn-primary" id="btn-hire">Book a Meeting</a>
+      </div>
+      <button class="mobile-nav-toggle" aria-controls="mobile-drawer" aria-expanded="false" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <nav aria-label="Mobile Navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link">About Me</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+      <a href="photography.html" class="nav-link active">Photography</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div style="margin-top: auto; display: flex; flex-direction: column; gap: var(--spacing-sm);">
+      <a href="contact.html" class="btn btn-primary" style="width: 100%;">Book a Meeting</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Block -->
+    <section class="section" style="padding-top: calc(80px + var(--spacing-xl)); text-align: center;">
+      <div class="container" style="max-width: 800px;">
+        <span style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--secondary); margin-bottom: var(--spacing-sm); display: block;">
+          Visual Stories
+        </span>
+        <h1 style="margin-bottom: var(--spacing-md); font-size: clamp(2.5rem, 5.5vw, 4rem);">
+          Aesthetic <span class="gradient-text">Moments</span>
+        </h1>
+        <p>Capturing the quiet intersection of light, concrete structure, and natural vastness through a minimalist street and landscape lens.</p>
+        
+        <!-- Category Filters -->
+        <div style="display: flex; gap: 10px; justify-content: center; margin-top: var(--spacing-md); flex-wrap: wrap;" class="photo-filters">
+          <button class="tab-btn active" data-filter="all" style="padding: 6px 20px; border-radius: var(--radius-full); border: none; font-size: 0.85rem; cursor: pointer;">All Works</button>
+          <button class="tab-btn" data-filter="landscape" style="padding: 6px 20px; border-radius: var(--radius-full); border: 1px solid var(--border-light); font-size: 0.85rem; cursor: pointer; background: transparent; color: var(--text-muted);">Landscape</button>
+          <button class="tab-btn" data-filter="street" style="padding: 6px 20px; border-radius: var(--radius-full); border: 1px solid var(--border-light); font-size: 0.85rem; cursor: pointer; background: transparent; color: var(--text-muted);">Street</button>
+          <button class="tab-btn" data-filter="architecture" style="padding: 6px 20px; border-radius: var(--radius-full); border: 1px solid var(--border-light); font-size: 0.85rem; cursor: pointer; background: transparent; color: var(--text-muted);">Architecture</button>
+          <button class="tab-btn" data-filter="portrait" style="padding: 6px 20px; border-radius: var(--radius-full); border: 1px solid var(--border-light); font-size: 0.85rem; cursor: pointer; background: transparent; color: var(--text-muted);">Portrait</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photography Gallery Grid -->
+    <section class="section scroll-reveal" style="padding-top: 0;">
+      <div class="container">
+        <div class="grid grid-cols-2" id="photo-gallery" style="max-width: 1000px; margin: 0 auto; gap: var(--spacing-md); transition: opacity 0.2s ease;">
+          <!-- PHOTO_INSERT_MARKER -->
+          <!-- Photo 1: Landscape -->
+          <div class="card photo-item hover-glow-violet" data-category="landscape" style="padding: 0; overflow: hidden; border-radius: var(--radius-md); cursor: pointer;">
+            <div style="width: 100%; height: 280px; overflow: hidden; position: relative;">
+              <img src="images/photography_landscape.png" alt="Misty mountains at sunrise - Landscape Photography by Mahabub Esan" style="width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-slow);" class="gallery-img">
+              <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: var(--spacing-sm); background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 100%);">
+                <h4 style="font-size: 1.1rem; margin-bottom: 2px;">Silent Sunrise</h4>
+                <p style="font-size: 0.8rem; margin-bottom: 0; color: var(--text-muted);">Landscape — Misty mountain ranges</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 2: Street -->
+          <div class="card photo-item hover-glow-violet" data-category="street" style="padding: 0; overflow: hidden; border-radius: var(--radius-md); cursor: pointer;">
+            <div style="width: 100%; height: 280px; overflow: hidden; position: relative;">
+              <img src="images/photography_street.png" alt="Neon lights reflection in puddle on rain-slicked street - Street Photography by Mahabub Esan" style="width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-slow);" class="gallery-img">
+              <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: var(--spacing-sm); background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 100%);">
+                <h4 style="font-size: 1.1rem; margin-bottom: 2px;">Reflective Night</h4>
+                <p style="font-size: 0.8rem; margin-bottom: 0; color: var(--text-muted);">Street — Rain reflections & silhouetted figure</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 3: Architecture -->
+          <div class="card photo-item hover-glow-violet" data-category="architecture" style="padding: 0; overflow: hidden; border-radius: var(--radius-md); cursor: pointer;">
+            <div style="width: 100%; height: 280px; overflow: hidden; position: relative;">
+              <img src="images/photography_architecture.png" alt="Geometric concrete structure showing shadows and curves - Architectural Photography by Mahabub Esan" style="width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-slow);" class="gallery-img">
+              <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: var(--spacing-sm); background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 100%);">
+                <h4 style="font-size: 1.1rem; margin-bottom: 2px;">Concrete Curves</h4>
+                <p style="font-size: 0.8rem; margin-bottom: 0; color: var(--text-muted);">Architecture — Geometric shadows</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Photo 4: Portrait -->
+          <div class="card photo-item hover-glow-violet" data-category="portrait" style="padding: 0; overflow: hidden; border-radius: var(--radius-md); cursor: pointer;">
+            <div style="width: 100%; height: 280px; overflow: hidden; position: relative;">
+              <img src="images/photography_portrait.png" alt="Cinematic black and white portrait - Portrait Photography by Mahabub Esan" style="width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-slow);" class="gallery-img">
+              <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: var(--spacing-sm); background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, transparent 100%);">
+                <h4 style="font-size: 1.1rem; margin-bottom: 2px;">Cinematic Focus</h4>
+                <p style="font-size: 0.8rem; margin-bottom: 0; color: var(--text-muted);">Portrait — Black & white studio close-up</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div id="lightbox" class="lightbox" style="display: none; position: fixed; z-index: 2000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5,5,8,0.95); align-items: center; justify-content: center; flex-direction: column;">
+    <button class="close-lightbox" style="position: absolute; top: 20px; right: 30px; background: transparent; border: none; color: var(--text-main); font-size: 2.5rem; cursor: pointer; transition: var(--transition-fast);" aria-label="Close Lightbox">&times;</button>
+    <div style="max-width: 90%; max-height: 80%; overflow: hidden; border-radius: var(--radius-sm); border: 1px solid var(--border-light); box-shadow: var(--glow-shadow);">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="" style="max-width: 100%; max-height: 80vh; display: block; object-fit: contain;">
+    </div>
+    <div id="lightbox-caption" style="margin-top: var(--spacing-md); color: var(--text-main); text-align: center; max-width: 80%;">
+      <h3 style="font-size: 1.25rem; margin-bottom: 4px;" id="lightbox-title">Image Title</h3>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;" id="lightbox-desc">Category - Description</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" style="border-top: 1px solid var(--border-light); margin-top: var(--spacing-xl);">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <span class="logo-dot"></span> Mahabub Esan
+          </div>
+          <p>Growth Manager, SEO Architect & Web3 Communitybuilder since 2017.</p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Portfolio</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Growth & SEO</a></li>
+            <li><a href="photography.html">Photography</a></li>
+            <li><a href="blog.html">Blog Insights</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Social Channels</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.linkedin.com/in/mahabub-esan/" target="_blank">LinkedIn</a></li>
+            <li><a href="https://x.com/Mahabub_Esan" target="_blank">Twitter / X</a></li>
+            <li><a href="https://mahabubesan.carrd.co/" target="_blank">Carrd Portfolio</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Other Projects</h4>
+          <ul class="footer-links">
+            <li><a href="https://coral-ginger-4e4.notion.site/Mahabub-Esan-29ddd340a0be81789077d1a8577204e1" target="_blank">Notion Workspace</a></li>
+            <li><a href="https://mahabub-esan--ai348cy.gamma.site/" target="_blank">Gamma Profile</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Mahabub Esan. All rights reserved. Built with aesthetic focus and technical SEO dominance.</p>
+        <div class="footer-bottom-links">
+          <a href="sitemap.xml">Sitemap</a>
+          <a href="robots.txt">Robots.txt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // In-page visual gallery filtering
+    const filterButtons = document.querySelectorAll('.photo-filters button');
+    const photoItems = document.querySelectorAll('.photo-item');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Toggle active button style
+        filterButtons.forEach(b => {
+          b.classList.remove('active');
+          b.style.background = 'transparent';
+          b.style.color = 'var(--text-muted)';
+          b.style.border = '1px solid var(--border-light)';
+        });
+        btn.classList.add('active');
+        btn.style.background = 'var(--brand-gradient)';
+        btn.style.color = 'var(--bg-dark)';
+        btn.style.border = 'none';
+
+        const filterValue = btn.getAttribute('data-filter');
+        const photoGallery = document.getElementById('photo-gallery');
+
+        if (photoGallery) {
+          photoGallery.style.opacity = '0';
+          setTimeout(() => {
+            document.querySelectorAll('.photo-item').forEach(item => {
+              if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                item.style.display = 'block';
+                item.style.opacity = '1';
+                item.style.transform = 'scale(1)';
+              } else {
+                item.style.display = 'none';
+                item.style.opacity = '0';
+                item.style.transform = 'scale(0.95)';
+              }
+            });
+            photoGallery.style.opacity = '1';
+          }, 200);
+        }
+      });
+    });
+
+    // Lightbox Modal Logic
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxDesc = document.getElementById('lightbox-desc');
+    const closeBtn = document.querySelector('.close-lightbox');
+    const galleryGrid = document.getElementById('photo-gallery');
+
+    if (galleryGrid) {
+      galleryGrid.addEventListener('click', (e) => {
+        const card = e.target.closest('.photo-item');
+        if (card) {
+          const img = card.querySelector('.gallery-img');
+          const title = card.querySelector('h4').textContent;
+          const desc = card.querySelector('p').textContent;
+
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightboxTitle.textContent = title;
+          lightboxDesc.textContent = desc;
+
+          lightbox.style.display = 'flex';
+          lightbox.style.opacity = '0';
+          setTimeout(() => {
+            lightbox.style.transition = 'opacity var(--transition-fast)';
+            lightbox.style.opacity = '1';
+          }, 10);
+        }
+      });
+    }
+
+    const closeLightbox = () => {
+      lightbox.style.opacity = '0';
+      setTimeout(() => {
+        lightbox.style.display = 'none';
+      }, 200);
+    };
+
+    closeBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target.classList.contains('close-lightbox')) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.style.display === 'flex') {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>

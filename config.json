@@ -1,0 +1,17 @@
+{
+  "username": "admin",
+  "password": "change-this-password",
+  "port": 3000,
+  "blogCategories": [
+    "Technical SEO",
+    "Web3 Scaling",
+    "Growth Marketing",
+    "Social Ads"
+  ],
+  "photoCategories": [
+    "landscape",
+    "street",
+    "architecture",
+    "portrait"
+  ]
+}
