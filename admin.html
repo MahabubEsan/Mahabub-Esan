@@ -61,6 +61,7 @@
         <button id="tab-btn-blog" onclick="switchSection('blog')" class="btn btn-primary" style="padding: 6px 16px; font-size: 0.85rem;">Write Blog Article</button>
         <button id="tab-btn-photo" onclick="switchSection('photo')" class="btn btn-secondary" style="padding: 6px 16px; font-size: 0.85rem;">Upload Photography</button>
         <button id="tab-btn-cv" onclick="switchSection('cv')" class="btn btn-secondary" style="padding: 6px 16px; font-size: 0.85rem;">Upload CV</button>
+        <button id="tab-btn-seo" onclick="switchSection('seo')" class="btn btn-secondary" style="padding: 6px 16px; font-size: 0.85rem;">Page SEO Settings</button>
       </div>
 
       <!-- Blog Editor View Grid -->
@@ -240,6 +241,50 @@
         </main>
       </div>
 
+      <!-- Page SEO Settings View Grid -->
+      <div class="dashboard-grid" id="seo-settings-view" style="display: none; max-width: 650px; margin: var(--spacing-lg) auto 0;">
+        <main class="editor-card" style="width: 100%;">
+          <h2 style="font-size: 1.4rem; margin-bottom: var(--spacing-md); color: var(--text-main); border-bottom: 1px solid var(--border-light); padding-bottom: 6px;">Global Pages SEO & Canonical Manager</h2>
+          
+          <div class="form-group">
+            <label class="input-label" for="seo-select-page">Select Page to Optimize</label>
+            <select id="seo-select-page" class="input-field" style="width: 100%; font-size: 1rem; height: auto; padding: 10px; cursor: pointer;" onchange="loadPageSEOMeta(this.value)">
+              <option value="index.html">Home / Landing Page (index.html)</option>
+              <option value="about.html">About Me Page (about.html)</option>
+              <option value="blog.html">Blog List Page (blog.html)</option>
+              <option value="photography.html">Photography Gallery (photography.html)</option>
+              <option value="contact.html">Contact / Booking Page (contact.html)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="input-label" for="page-meta-title">Meta Title Tag</label>
+            <input type="text" id="page-meta-title" class="input-field" placeholder="Enter Page Meta Title" required style="width: 100%;" oninput="updateCharCount('page-meta-title', 'char-count-title', 60)">
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Length: <span id="char-count-title">0</span>/60 characters (Recommended)</p>
+          </div>
+
+          <div class="form-group">
+            <label class="input-label" for="page-meta-desc">Meta Description</label>
+            <textarea id="page-meta-desc" class="input-field" placeholder="Enter Page Meta Description" required style="width: 100%; height: 80px; resize: vertical;" oninput="updateCharCount('page-meta-desc', 'char-count-desc', 160)"></textarea>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Length: <span id="char-count-desc">0</span>/160 characters (Recommended)</p>
+          </div>
+
+          <div class="form-group">
+            <label class="input-label" for="page-meta-keywords">Target Keywords (Comma Separated)</label>
+            <input type="text" id="page-meta-keywords" class="input-field" placeholder="Growth Manager, Technical SEO Expert, Web3 SEO" required style="width: 100%;">
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Add meta keywords to target specific search index profiles.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="input-label" for="page-meta-canonical">Canonical URL</label>
+            <input type="url" id="page-meta-canonical" class="input-field" placeholder="https://mahabubesan.carrd.co/index.html" required style="width: 100%; font-family: monospace;">
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Prevents self-referencing duplicate search index penalties.</p>
+          </div>
+
+          <button onclick="updatePageSEOMeta()" class="btn btn-primary" id="btn-save-seo" style="width: 100%; justify-content: center; margin-top: var(--spacing-md); font-size: 1rem;">Update Page SEO Settings</button>
+        </main>
+      </div>
+
     </div>
   </div>
 
@@ -255,25 +300,32 @@
     let quillEditor = null;
     let photoQuillEditor = null;
 
-    // Switch between Blog, Photo, and CV sections
+    // Switch between Blog, Photo, CV, and SEO sections
     function switchSection(section) {
       const blogBtn = document.getElementById('tab-btn-blog');
       const photoBtn = document.getElementById('tab-btn-photo');
       const cvBtn = document.getElementById('tab-btn-cv');
+      const seoBtn = document.getElementById('tab-btn-seo');
+      
       const blogView = document.getElementById('blog-editor-view');
       const photoView = document.getElementById('photo-editor-view');
       const cvView = document.getElementById('cv-editor-view');
+      const seoView = document.getElementById('seo-settings-view');
 
       blogBtn.className = 'btn btn-secondary';
       photoBtn.className = 'btn btn-secondary';
       cvBtn.className = 'btn btn-secondary';
+      seoBtn.className = 'btn btn-secondary';
+      
       blogView.style.display = 'none';
       photoView.style.display = 'none';
       cvView.style.display = 'none';
+      seoView.style.display = 'none';
 
       blogBtn.style.padding = '6px 16px';
       photoBtn.style.padding = '6px 16px';
       cvBtn.style.padding = '6px 16px';
+      seoBtn.style.padding = '6px 16px';
 
       if (section === 'blog') {
         blogView.style.display = 'grid';
@@ -284,6 +336,11 @@
       } else if (section === 'cv') {
         cvView.style.display = 'grid';
         cvBtn.className = 'btn btn-primary';
+      } else if (section === 'seo') {
+        seoView.style.display = 'grid';
+        seoBtn.className = 'btn btn-primary';
+        // Prefill default selected page metadata
+        loadPageSEOMeta(document.getElementById('seo-select-page').value);
       }
     }
 
@@ -750,6 +807,95 @@
       setTimeout(() => {
         toast.classList.remove('show');
       }, 3000);
+    }
+
+    // Update live character count indicators
+    function updateCharCount(inputId, counterId, limit) {
+      const input = document.getElementById(inputId);
+      const counter = document.getElementById(counterId);
+      if (!input || !counter) return;
+      const length = input.value.length;
+      counter.innerText = length;
+      if (length > limit) {
+        counter.style.color = '#ff4d4d';
+      } else {
+        counter.style.color = 'var(--secondary)';
+      }
+    }
+
+    // Load page SEO metadata from server
+    function loadPageSEOMeta(pageName) {
+      const titleInput = document.getElementById('page-meta-title');
+      const descInput = document.getElementById('page-meta-desc');
+      const keywordsInput = document.getElementById('page-meta-keywords');
+      const canonicalInput = document.getElementById('page-meta-canonical');
+
+      fetch(`/api/get-page-meta?page=${pageName}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.error) {
+          showToast(data.error, "error");
+        } else {
+          titleInput.value = data.title || '';
+          descInput.value = data.description || '';
+          keywordsInput.value = data.keywords || '';
+          canonicalInput.value = data.canonical || '';
+
+          updateCharCount('page-meta-title', 'char-count-title', 60);
+          updateCharCount('page-meta-desc', 'char-count-desc', 160);
+        }
+      })
+      .catch(err => {
+        showToast("Error retrieving page SEO metadata.", "error");
+      });
+    }
+
+    // Save page SEO metadata to server
+    function updatePageSEOMeta() {
+      const pageSelect = document.getElementById('seo-select-page');
+      const titleInput = document.getElementById('page-meta-title');
+      const descInput = document.getElementById('page-meta-desc');
+      const keywordsInput = document.getElementById('page-meta-keywords');
+      const canonicalInput = document.getElementById('page-meta-canonical');
+      const btn = document.getElementById('btn-save-seo');
+
+      if (!titleInput.value || !descInput.value || !keywordsInput.value || !canonicalInput.value) {
+        return showToast("Please fill in all SEO configuration inputs.", "error");
+      }
+
+      btn.disabled = true;
+      btn.innerText = "Saving SEO Config...";
+
+      const payload = {
+        page: pageSelect.value,
+        title: titleInput.value,
+        description: descInput.value,
+        keywords: keywordsInput.value,
+        canonical: canonicalInput.value
+      };
+
+      fetch('/api/update-page-meta', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(res => res.json())
+      .then(data => {
+        btn.disabled = false;
+        btn.innerText = "Update Page SEO Settings";
+        if (data.success) {
+          showToast("SEO Metadata and Canonical tag updated successfully!", "success");
+        } else {
+          showToast(data.error || "Failed to update SEO configurations.", "error");
+        }
+      })
+      .catch(err => {
+        btn.disabled = false;
+        btn.innerText = "Update Page SEO Settings";
+        showToast("Network error saving SEO settings.", "error");
+      });
     }
   </script>
 </body>

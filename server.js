@@ -364,6 +364,112 @@ function handleCvUpload(req, res) {
   });
 }
 
+// Get current metadata of a page
+function handleGetPageMeta(req, res, searchParams) {
+  if (!isAuthenticated(req)) {
+    return sendJSON(res, 401, { error: "Unauthorized access" });
+  }
+
+  const page = searchParams.get('page');
+  const allowedPages = ['index.html', 'about.html', 'blog.html', 'photography.html', 'contact.html'];
+  if (!allowedPages.includes(page)) {
+    return sendJSON(res, 400, { error: "Invalid target page" });
+  }
+
+  const filePath = path.join(__dirname, page);
+  if (!fs.existsSync(filePath)) {
+    return sendJSON(res, 404, { error: "File not found" });
+  }
+
+  const content = fs.readFileSync(filePath, 'utf8');
+
+  // Parse values using regex
+  const titleMatch = content.match(/<title>([^<]*)<\/title>/i);
+  const descMatch = content.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
+  const keywordsMatch = content.match(/<meta\s+name=["']keywords["']\s+content=["']([^"']*)["']/i);
+  const canonicalMatch = content.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']*)["']/i);
+
+  const title = titleMatch ? titleMatch[1] : '';
+  const description = descMatch ? descMatch[1] : '';
+  const keywords = keywordsMatch ? keywordsMatch[1] : '';
+  const canonical = canonicalMatch ? canonicalMatch[1] : '';
+
+  sendJSON(res, 200, {
+    title,
+    description,
+    keywords,
+    canonical
+  });
+}
+
+// Global pages SEO meta updater logic
+function handleUpdatePageMeta(req, res) {
+  if (!isAuthenticated(req)) {
+    return sendJSON(res, 401, { error: "Unauthorized access" });
+  }
+
+  getRequestBody(req).then(body => {
+    try {
+      const payload = JSON.parse(body);
+      const { page, title, description, keywords, canonical } = payload;
+
+      const allowedPages = ['index.html', 'about.html', 'blog.html', 'photography.html', 'contact.html'];
+      if (!allowedPages.includes(page)) {
+        return sendJSON(res, 400, { error: "Invalid target page" });
+      }
+
+      if (!title || !description || !keywords || !canonical) {
+        return sendJSON(res, 400, { error: "Missing required fields" });
+      }
+
+      const filePath = path.join(__dirname, page);
+      if (!fs.existsSync(filePath)) {
+        return sendJSON(res, 404, { error: "File not found" });
+      }
+
+      let content = fs.readFileSync(filePath, 'utf8');
+
+      // 1. Replace <title> tag
+      content = content.replace(/<title>[^<]*<\/title>/i, `<title>${title}</title>`);
+
+      // 2. Replace meta description tag
+      content = content.replace(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i, `<meta name="description" content="${description}"`);
+
+      // 3. Replace meta keywords tag
+      content = content.replace(/<meta\s+name=["']keywords["']\s+content=["']([^"']*)["']/i, `<meta name="keywords" content="${keywords}"`);
+
+      // 4. Replace canonical link
+      content = content.replace(/<link\s+rel=["']canonical["']\s+href=["']([^"']*)["']/i, `<link rel="canonical" href="${canonical}"`);
+
+      // 5. Replace open graph title property (if present)
+      content = content.replace(/<meta\s+property=["']og:title["']\s+content=["']([^"']*)["']/i, `<meta property="og:title" content="${title}"`);
+
+      // 6. Replace open graph description property (if present)
+      content = content.replace(/<meta\s+property=["']og:description["']\s+content=["']([^"']*)["']/i, `<meta property="og:description" content="${description}"`);
+
+      // 7. Replace open graph url property (if present)
+      content = content.replace(/<meta\s+property=["']og:url["']\s+content=["']([^"']*)["']/i, `<meta property="og:url" content="${canonical}"`);
+
+      // 8. Replace twitter title property (if present)
+      content = content.replace(/<meta\s+name=["']twitter:title["']\s+content=["']([^"']*)["']/i, `<meta name="twitter:title" content="${title}"`);
+
+      // 9. Replace twitter description property (if present)
+      content = content.replace(/<meta\s+name=["']twitter:description["']\s+content=["']([^"']*)["']/i, `<meta name="twitter:description" content="${description}"`);
+
+      // Write back to disk
+      fs.writeFileSync(filePath, content, 'utf8');
+
+      sendJSON(res, 200, { success: true });
+    } catch (err) {
+      console.error(err);
+      sendJSON(res, 500, { error: "Failed to update page metadata: " + err.message });
+    }
+  }).catch(err => {
+    sendJSON(res, 500, { error: "Payload parsing failed" });
+  });
+}
+
+
 // Helper: Dynamically insert filter buttons in static HTML lists if missing on compile
 function insertFilterTabIfMissing(htmlContent, category, isPhoto = false) {
   const lowerCategory = category.toLowerCase().trim();
@@ -482,6 +588,16 @@ const server = http.createServer((req, res) => {
   // CV Upload endpoint
   if (pathname === '/api/upload-cv' && req.method === 'POST') {
     return handleCvUpload(req, res);
+  }
+
+  // Get page metadata endpoint
+  if (pathname === '/api/get-page-meta' && req.method === 'GET') {
+    return handleGetPageMeta(req, res, parsedUrl.searchParams);
+  }
+
+  // Update page metadata endpoint
+  if (pathname === '/api/update-page-meta' && req.method === 'POST') {
+    return handleUpdatePageMeta(req, res);
   }
 
   // Logout session
