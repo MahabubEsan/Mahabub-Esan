@@ -1,74 +1,90 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Mobile Nav Drawer Toggle
+  // 1. Sticky Header Scroll Elevation
+  const header = document.querySelector('.header');
+  if (header) {
+    const onScroll = () => {
+      if (window.scrollY > 18) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // 2. Mobile Nav Drawer Toggle
   const mobileNavToggle = document.querySelector('.mobile-nav-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
-  
+
   if (mobileNavToggle && mobileDrawer) {
+    const closeDrawer = () => {
+      mobileNavToggle.setAttribute('aria-expanded', 'false');
+      mobileNavToggle.classList.remove('open');
+      mobileDrawer.classList.remove('open');
+      document.body.style.overflow = '';
+    };
+
     mobileNavToggle.addEventListener('click', () => {
       const isExpanded = mobileNavToggle.getAttribute('aria-expanded') === 'true';
-      mobileNavToggle.setAttribute('aria-expanded', !isExpanded);
-      mobileNavToggle.classList.toggle('open');
-      mobileDrawer.classList.toggle('open');
+      if (isExpanded) {
+        closeDrawer();
+      } else {
+        mobileNavToggle.setAttribute('aria-expanded', 'true');
+        mobileNavToggle.classList.add('open');
+        mobileDrawer.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
     });
 
-    // Close mobile drawer when clicking a link inside it
-    const drawerLinks = mobileDrawer.querySelectorAll('.nav-link, .btn');
-    drawerLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileNavToggle.setAttribute('aria-expanded', 'false');
-        mobileNavToggle.classList.remove('open');
-        mobileDrawer.classList.remove('open');
-      });
+    mobileDrawer.querySelectorAll('.nav-link, .btn').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+        closeDrawer();
+      }
     });
   }
 
-  // Active Link Highlighting based on pathname
-  const currentPath = window.location.pathname;
-  const pageName = currentPath.substring(currentPath.lastIndexOf('/') + 1) || 'index.html';
-  
-  // Highlight Desktop Navigation Links
-  const navLinks = document.querySelectorAll('.nav-links .nav-link');
-  navLinks.forEach(link => {
-    const linkHref = link.getAttribute('href');
-    if (linkHref === pageName) {
-      link.classList.add('active');
-    } else {
-      link.classList.remove('active');
-    }
-  });
+  // 3. Active Link Highlighting (supports clean URLs and .html)
+  const rawPath = window.location.pathname.replace(/\/+$/, '');
+  const segment = rawPath.substring(rawPath.lastIndexOf('/') + 1) || 'index.html';
+  const normalizedCurrent = segment.replace(/\.html$/i, '') || 'index';
 
-  // Highlight Mobile Drawer Links
-  const drawerNavLinks = document.querySelectorAll('.mobile-drawer .nav-link');
-  drawerNavLinks.forEach(link => {
-    const linkHref = link.getAttribute('href');
-    if (linkHref === pageName) {
-      link.classList.add('active');
-    } else {
-      link.classList.remove('active');
-    }
-  });
-
-  // Scroll Reveal Observers
-  const scrollElements = document.querySelectorAll('.scroll-reveal');
-  
-  const elementInViewport = (entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        // Stop observing once it's revealed to prevent repeatedly firing animations
-        observer.unobserve(entry.target);
+  const applyActive = (selector) => {
+    document.querySelectorAll(selector).forEach((link) => {
+      const href = link.getAttribute('href') || '';
+      if (href.startsWith('#') || href.startsWith('http')) return;
+      const cleanHref = href.replace(/^\.\.\//, '').replace(/^\//, '').replace(/\.html$/i, '') || 'index';
+      if (cleanHref === normalizedCurrent || (rawPath.includes('/blog/') && cleanHref === 'blog')) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
       }
     });
   };
 
-  const options = {
-    threshold: 0.15,
-    rootMargin: '0px 0px -50px 0px'
-  };
+  applyActive('.nav-links .nav-link');
+  applyActive('.mobile-drawer .nav-link');
 
-  const observer = new IntersectionObserver(elementInViewport, options);
-
-  scrollElements.forEach(element => {
-    observer.observe(element);
-  });
+  // 4. Scroll Reveal Observer
+  const scrollElements = document.querySelectorAll('.scroll-reveal');
+  if ('IntersectionObserver' in window && scrollElements.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+    scrollElements.forEach((el) => observer.observe(el));
+  } else {
+    scrollElements.forEach((el) => el.classList.add('active'));
+  }
 });

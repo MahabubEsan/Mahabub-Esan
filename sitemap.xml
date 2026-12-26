@@ -1,52 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
-    <loc>https://mahabubesan.carrd.co/blog/best-crypto-strategy-for-web3-industry.html</loc>
-    <lastmod>2026-07-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.64</priority>
-  </url>
-  <url>
-    <loc>https://mahabubesan.carrd.co/index.html</loc>
-    <lastmod>2026-07-06</lastmod>
-    <changefreq>daily</changefreq>
+    <loc>https://mahabub-esan.vercel.app/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://mahabubesan.carrd.co/about.html</loc>
+    <loc>https://mahabub-esan.vercel.app/tools</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://mahabub-esan.vercel.app/case-studies</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://mahabub-esan.vercel.app/about</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://mahabub-esan.vercel.app/blog</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://mahabub-esan.vercel.app/photography</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://mahabub-esan.vercel.app/contact</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://mahabub-esan.vercel.app/blog/linkedin-optimization-framework.html</loc>
+    <lastmod>2026-07-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://mahabub-esan.vercel.app/blog/best-crypto-strategy-for-web3-industry.html</loc>
     <lastmod>2026-07-08</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://mahabubesan.carrd.co/photography.html</loc>
-    <lastmod>2026-07-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://mahabubesan.carrd.co/blog.html</loc>
-    <lastmod>2026-07-06</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://mahabubesan.carrd.co/blog/seo-guide.html</loc>
-    <lastmod>2026-07-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.64</priority>
-  </url>
-  <url>
-    <loc>https://mahabubesan.carrd.co/blog/Refresh-SEO-New-Blog.html</loc>
+    <loc>https://mahabub-esan.vercel.app/blog/Refresh-SEO-New-Blog.html</loc>
     <lastmod>2026-07-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.64</priority>
+    <priority>0.70</priority>
   </url>
   <url>
-    <loc>https://mahabubesan.carrd.co/contact.html</loc>
-    <lastmod>2026-07-06</lastmod>
+    <loc>https://mahabub-esan.vercel.app/blog/seo-guide.html</loc>
+    <lastmod>2026-06-15</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.50</priority>
+    <priority>0.70</priority>
   </url>
 </urlset>

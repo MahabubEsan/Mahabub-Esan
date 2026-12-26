@@ -22,33 +22,37 @@ try {
                 $ext = [System.IO.Path]::GetExtension($localPath).ToLower()
                 $contentType = switch ($ext) {
                     ".html" { "text/html; charset=utf-8" }
-                    ".css"  { "text/css" }
-                    ".js"   { "text/javascript" }
-                    ".png"  { "image/png" }
-                    ".jpg"  { "image/jpeg" }
+                    ".css" { "text/css" }
+                    ".js" { "text/javascript" }
+                    ".png" { "image/png" }
+                    ".jpg" { "image/jpeg" }
                     ".jpeg" { "image/jpeg" }
-                    ".svg"  { "image/svg+xml" }
+                    ".svg" { "image/svg+xml" }
                     default { "application/octet-stream" }
                 }
                 
                 $response.ContentType = $contentType
                 $response.ContentLength64 = $bytes.Length
                 $response.OutputStream.Write($bytes, 0, $bytes.Length)
-            } else {
+            }
+            else {
                 $response.StatusCode = 404
                 $errBytes = [System.Text.Encoding]::UTF8.GetBytes("404 Not Found: " + $localPath)
                 $response.ContentType = "text/plain"
                 $response.ContentLength64 = $errBytes.Length
                 $response.OutputStream.Write($errBytes, 0, $errBytes.Length)
             }
-        } catch {
+        }
+        catch {
             Write-Host "Request error: $_"
-        } finally {
-            if ($response -ne $null) {
+        }
+        finally {
+            if ($null -ne $response) {
                 try { $response.OutputStream.Close() } catch {}
             }
         }
     }
-} finally {
+}
+finally {
     $listener.Stop()
 }

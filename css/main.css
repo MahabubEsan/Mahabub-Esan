@@ -1,42 +1,88 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Space+Mono:wght@400;700&display=swap');
 
-/* Style Tokens & Variables */
+/* ==========================================================================
+   MAHABUB ESAN — ORCHARD FRUIT EDITORIAL DESIGN SYSTEM
+   Inspired by Minimal Gallery, Godly, Killer Portfolio & Fonts In Use
+   Lychee Cream • Tangerine • Kiwi Leaf • Yuzu Butter • Fig Plum • Peach Mist
+   ========================================================================== */
 :root {
-  --primary: hsl(263, 90%, 60%);
-  --secondary: hsl(187, 92%, 46%);
-  --primary-glow: hsla(263, 90%, 60%, 0.15);
-  --secondary-glow: hsla(187, 92%, 46%, 0.15);
-  --border-glow: hsla(263, 90%, 60%, 0.3);
-  --border-glow-secondary: hsla(187, 92%, 46%, 0.3);
-  
-  --bg-dark: hsl(244, 24%, 4%);
-  --bg-darker: hsl(244, 24%, 2%);
-  --bg-card: hsla(244, 24%, 6%, 0.7);
-  --border-light: hsla(220, 20%, 20%, 0.4);
-  
-  --text-main: hsl(220, 20%, 97%);
-  --text-muted: hsl(220, 12%, 70%);
-  --text-dark: hsl(220, 10%, 45%);
-  
+  /* Fruit Palette — Core Surfaces */
+  --bg-dark: #FAF6F0;            /* Warm Lychee Cream paper canvas */
+  --bg-darker: #F2EAE0;          /* Warm Almond Sand */
+  --bg-surface: #F4ECE2;         /* Soft Peach-Sand editorial band */
+  --bg-card: #FFFFFF;            /* Crisp Milk White cards */
+  --bg-card-solid: #FFFFFF;
+  --bg-card-hover: #FFFDF9;
+
+  /* Fruit Accents */
+  --primary: #E85D2A;            /* Blood Orange / Tangerine */
+  --primary-light: #F27241;      /* Bright Clementine */
+  --primary-dark: #C24115;       /* Deep Persimmon */
+  --secondary: #226B48;          /* Fresh Kiwi / Matcha Leaf */
+  --secondary-light: #2E8B57;    /* Crisp Emerald Leaf */
+  --accent-blue: #2563EB;        /* Blueberry Cobalt */
+  --accent-fig: #2B1324;         /* Rich Fig / Blackberry Plum */
+  --accent-fig-soft: #3D1D34;
+  --accent-yuzu: #F7C948;        /* Ripe Yuzu Lemon */
+  --accent-rose: #D93848;        /* Pomegranate Berry */
+
+  /* Soft Fruit Pastel Tints (Editorial Cards & Badges) */
+  --tint-peach: #FFF0E5;         /* Apricot / Peach Mist */
+  --tint-kiwi: #E8F5EE;          /* Pear / Kiwi Mist */
+  --tint-yuzu: #FEF7DC;          /* Lemon Curd / Yuzu */
+  --tint-berry: #F6EAF2;         /* Soft Mulberry / Fig Mist */
+  --tint-blueberry: #EAF2FF;     /* Blueberry Mist */
+
+  /* Borders & Hairlines */
+  --border-light: #E6DDD1;       /* Warm editorial hairline */
+  --border-medium: #D5C8B8;
+  --border-strong: #1B1512;
+  --border-glow: #E85D2A;
+  --border-glow-secondary: #226B48;
+  --primary-glow: rgba(232, 93, 42, 0.12);
+  --secondary-glow: rgba(34, 107, 72, 0.12);
+
+  /* Editorial Ink Typography Colors */
+  --text-main: #1B1512;          /* Deep Fig-Blackberry Ink */
+  --text-secondary: #3F352E;     /* Espresso Ink */
+  --text-muted: #655A51;         /* Warm Stone Ink */
+  --text-dark: #8C7F74;          /* Muted Walnut */
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing */
   --spacing-xs: 0.5rem;
   --spacing-sm: 1rem;
   --spacing-md: 1.5rem;
-  --spacing-lg: 3rem;
-  --spacing-xl: 5rem;
-  
-  --radius-sm: 8px;
+  --spacing-lg: 3.25rem;
+  --spacing-xl: 5.5rem;
+
+  /* Radii — Organic, tactile, never bubbly AI glass */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
   --radius-md: 16px;
+  --radius-lg: 24px;
   --radius-full: 9999px;
-  
-  --shadow-main: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
-  --glow-shadow: 0 0 35px hsla(263, 90%, 60%, 0.12);
-  
-  --brand-gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-  --transition-fast: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Tactile Editorial Shadows (Clean, soft, grounded — zero neon glow) */
+  --shadow-main: 0 18px 40px -24px rgba(27, 21, 18, 0.16);
+  --shadow-card: 0 2px 10px -4px rgba(27, 21, 18, 0.06);
+  --shadow-hover: 0 16px 34px -18px rgba(27, 21, 18, 0.15);
+  --glow-shadow: 0 12px 28px -14px rgba(232, 93, 42, 0.2);
+
+  /* Solid Editorial Brand Fills (No cheesy gradients!) */
+  --brand-gradient: #E85D2A;
+  --emerald-gradient: #226B48;
+  --text-gradient: #E85D2A;
+
+  --transition-fast: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Global Reset & Basic Setup */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -45,66 +91,93 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 88px;
   font-size: 16px;
+  color-scheme: light;
 }
 
 body {
   background-color: var(--bg-dark);
   color: var(--text-main);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.6;
+  font-family: var(--font-body);
+  line-height: 1.65;
   overflow-x: hidden;
-  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Base Typography */
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Outfit', 'Inter', sans-serif;
+::selection {
+  background: var(--accent-yuzu);
   color: var(--text-main);
-  line-height: 1.25;
-  font-weight: 700;
+}
+
+/* Editorial Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--text-main);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+}
+
+.serif-italic {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--primary);
+}
+
+.yuzu-mark {
+  background: linear-gradient(180deg, transparent 58%, #FCE08B 58%, #FCE08B 92%, transparent 92%);
+  padding: 0 4px;
+}
+
+.mono {
+  font-family: var(--font-mono);
 }
 
 p {
   color: var(--text-muted);
-  font-weight: 400;
 }
 
 a {
-  color: var(--secondary);
+  color: var(--primary-dark);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 
 a:hover {
-  color: var(--primary);
+  color: var(--text-main);
 }
 
-/* Skip Navigation Link for Accessibility */
+img {
+  max-width: 100%;
+  display: block;
+}
+
 .skip-link {
   position: absolute;
   top: -100px;
   left: 20px;
-  background: var(--brand-gradient);
-  color: var(--bg-darker);
-  padding: 8px 16px;
+  background: var(--text-main);
+  color: #FAF6F0;
+  padding: 10px 18px;
   border-radius: var(--radius-sm);
-  font-weight: 700;
+  font-weight: 600;
   z-index: 9999;
-  transition: top var(--transition-fast);
 }
 
 .skip-link:focus {
   top: 20px;
 }
 
-/* Layout Core Elements */
+/* Containers & Sections */
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1.75rem;
 }
 
 .section {
@@ -112,48 +185,126 @@ a:hover {
   position: relative;
 }
 
-/* Grid Framework & Utility Layouts */
-.grid {
-  display: grid;
+.section-tight {
+  padding: 3.5rem 0;
 }
 
-.grid-cols-2 {
-  grid-template-columns: repeat(2, 1fr);
+.section-border {
+  border-top: 1px solid var(--border-light);
 }
 
-.grid-cols-3 {
-  grid-template-columns: repeat(3, 1fr);
+.section-surface {
+  background-color: var(--bg-surface);
 }
 
-.align-center {
+/* Editorial Fig Plum Dark-Berry Band (Signature Awwwards Contrast Section) */
+.section-fig {
+  background-color: var(--accent-fig);
+  color: #FAF6F0;
+}
+
+.section-fig h1,
+.section-fig h2,
+.section-fig h3,
+.section-fig h4 {
+  color: #FAF6F0;
+}
+
+.section-fig p {
+  color: #D7C6D2;
+}
+
+.section-fig .serif-italic {
+  color: var(--accent-yuzu);
+}
+
+/* Section Headers */
+.section-eyebrow {
+  display: inline-flex;
   align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--secondary);
+  margin-bottom: 0.9rem;
 }
 
-.text-center {
+.section-eyebrow::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.section-header {
+  max-width: 740px;
+  margin-bottom: 3rem;
+}
+
+.section-header.center {
+  margin-left: auto;
+  margin-right: auto;
   text-align: center;
 }
 
-/* Spacing and Gaps */
+.section-header-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.align-center { align-items: center; }
+.text-center { text-align: center; }
+.col-span-2-desktop { grid-column: span 2; }
+
 .gap-xs { gap: var(--spacing-xs); }
 .gap-sm { gap: var(--spacing-sm); }
 .gap-md { gap: var(--spacing-md); }
 .gap-lg { gap: var(--spacing-lg); }
 .gap-xl { gap: var(--spacing-xl); }
 
-/* Custom Gradient Text */
+/* Keep gradient-text clean & human (solid tangerine accent instead of AI neon gradient) */
 .gradient-text {
-  background: var(--brand-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: transparent;
-  display: inline-block;
+  color: var(--primary);
+  display: inline;
 }
 
-/* Scroll reveal trigger container class */
+/* Scroll Reveal */
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(25px);
+  transform: translateY(18px);
   transition: opacity var(--transition-slow), transform var(--transition-slow);
 }
 
@@ -162,75 +313,15 @@ a:hover {
   transform: translateY(0);
 }
 
-/* Adaptive Breakpoints */
-@media (max-width: 992px) {
-  .grid-cols-3 {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--spacing-md);
-  }
+@media (max-width: 1024px) {
+  .grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 768px) {
-  html {
-    font-size: 15px;
-  }
-  
-  .grid-cols-2, .grid-cols-3 {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-md);
-  }
-  
-  .section {
-    padding: var(--spacing-lg) 0;
-  }
+  html { font-size: 15px; }
+  .container { padding: 0 1.25rem; }
+  .section { padding: 3.75rem 0; }
+  .grid-cols-2, .grid-cols-3, .grid-cols-4 { grid-template-columns: 1fr; }
+  .col-span-2-desktop { grid-column: span 1; }
 }
-
-/* Blog Post Rich-Text Formatting Details (Quill support) */
-.ql-align-center { text-align: center; }
-.ql-align-right { text-align: right; }
-.ql-align-justify { text-align: justify; }
-
-blockquote {
-  border-left: 4px solid var(--secondary);
-  background: hsla(187, 92%, 46%, 0.05);
-  padding: 10px 20px;
-  margin: var(--spacing-sm) 0;
-  font-style: italic;
-  color: var(--text-main);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-
-pre, code {
-  font-family: 'Courier New', Courier, monospace;
-  background: hsla(244, 24%, 8%, 0.8);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-sm);
-  padding: 4px 8px;
-  color: var(--secondary);
-}
-
-pre {
-  padding: var(--spacing-sm);
-  overflow-x: auto;
-  margin: var(--spacing-sm) 0;
-}
-
-pre code {
-  background: transparent;
-  border: none;
-  padding: 0;
-  color: inherit;
-}
-
-/* Ensure published media elements match visual framework */
-img {
-  max-width: 100%;
-  height: auto;
-  border-radius: var(--radius-sm);
-}
-
-iframe {
-  max-width: 100%;
-  border-radius: var(--radius-sm);
-}
-

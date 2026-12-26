@@ -6,6 +6,14 @@
       "dest": "/admin.html"
     },
     {
+      "src": "/tools",
+      "dest": "/tools.html"
+    },
+    {
+      "src": "/case-studies",
+      "dest": "/case-studies.html"
+    },
+    {
       "src": "/about",
       "dest": "/about.html"
     },
