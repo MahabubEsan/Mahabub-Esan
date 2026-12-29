@@ -320,23 +320,23 @@ const CASE_STUDIES = [
     period: '2018 – 2026 Track Record',
     role: 'Social Media Lead, Content Strategist & Head of Growth',
     featured: false,
-    headline: '10M+ Impressions, 500K+ Followers, 2K+ Avg Likes & 100+ Shipped Social Campaigns',
+    headline: '10M+ Impressions, 500K+ Followers, 500+ Avg Likes & 100+ Shipped Social Campaigns',
     heroStat: '10M+',
     heroStatLabel: 'Impressions Gained • 500K+ Followers • 300K+ Community • 100+ Posts',
     summary: 'Built high-clarity infographics, short-form video hooks, and 60/40 social content systems (2.5x–4x Link-in-Reply lift) across AdsCrypto, Epik Prime, CoinField, Sologenic, WenX Pro & Wolfpackbot.',
     miniMetrics: [
       { value: '500K+', label: 'Followers Scaled' },
-      { value: '2K+', label: 'Avg Likes / Post' },
+      { value: '500+', label: 'Avg Likes / Post' },
       { value: '100+', label: 'Posts Shipped' }
     ],
     challenge: 'Crypto, FinTech, and tech audiences suffer from extreme feed fatigue. Generic product announcements get scrolled past in a second, while complex tokenomics and data stories fail unless someone understands them instantly.',
     strategy: [
-      'Social Media Design & Infographics: Crafted data-first carousels and 60/40 visual hooks in Figma, Illustrator, Photoshop & Canva (+42% CTR on title cards, +150–200% engagement on annotated visuals, 2K+ average likes per post).',
+      'Social Media Design & Infographics: Crafted data-first carousels and 60/40 visual hooks in Figma, Illustrator, Photoshop & Canva (+42% CTR on title cards, +150–200% engagement on annotated visuals, 500+ average likes per post).',
       'Content Writing & Link-in-Reply Loops: Authored 50+ long-form editorial articles (AdsCrypto 1K → 10K monthly traffic), executive LinkedIn ghostwriting, and platform-native X threads preserving 2.5x–4x organic reach.',
       'Exchange & Community Growth (Epik Prime, Sologenic, CoinField, WenX Pro, Wolfpackbot): Scaled Epik Telegram 15K → 40K, lifted Sologenic visibility +300%, grew WenX Pro Instagram 0 → 11K (33% platform traffic), and lifted Wolfpackbot DA 20 → 46.'
     ],
     metricsTable: [
-      { metric: 'Total Social & Content Reach', before: 'Baseline', after: '10M+ Impr. • 500K+ Followers', delta: '2K+ Avg Likes' },
+      { metric: 'Total Social & Content Reach', before: 'Baseline', after: '10M+ Impr. • 500K+ Followers', delta: '500+ Avg Likes' },
       { metric: 'AdsCrypto Content & SEO', before: '1,000 / mo', after: '10,000 / mo (50+ articles)', delta: '10x Traffic' },
       { metric: 'Sologenic Organic Visibility', before: 'Baseline', after: '+300% GSC Impressions', delta: '+300%' },
       { metric: 'WenX Pro Social & Regional', before: '0 IG Followers', after: '11K IG • 33% Platform Traffic', delta: '4 Markets' },
