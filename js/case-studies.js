@@ -126,27 +126,28 @@ const CASE_STUDIES = [
   },
   {
     id: 'payfi-web3-ecosystem',
-    client: 'Global PayFi & Crypto Card Ecosystem',
-    industry: 'Web3 • PayFi, Wallet & Staking',
+    client: 'U-topia Ecosystem (u-topia.com)',
+    liveUrl: 'https://u-topia.com',
+    industry: 'Web3 • PayFi, Topi AI, U-Card, Wallet & DEX',
     category: 'web3-community',
-    categories: ['web3-community', 'seo-geo'],
+    categories: ['web3-community', 'social-paid', 'seo-geo'],
     tagClass: 'tag-blue',
-    tagLabel: 'Social • Community • SEO • BD',
+    tagLabel: 'Social • Community • Quests • SEO • BD',
     period: 'Full-Stack Leadership (2025–2026)',
-    role: 'Marketing Lead, Community Manager & SEO Lead',
+    role: 'Marketing Lead, Community Manager & SEO Architect',
     featured: true,
-    headline: '2.4M Social Impressions (9.1% ER), 5.5K+ Discord Scale & +140% Website Visitor Growth',
+    headline: '2.4M Social Impressions (9.1% ER), 5.5K+ Discord, 52.4K+ Quests & +140% Website Growth',
     heroStat: '2.4M+',
     heroStatLabel: 'Social Impressions (9.1% ER) • +140% Visitors • -50% Bounce Rate',
-    summary: 'Led full-stack social media strategy, Discord/Telegram community operations, listing trust restoration (CMC/CoinGecko), partnership outreach, and search-first technical SEO for a multi-product PayFi ecosystem.',
+    summary: 'Led full-stack social media design, Discord/Telegram community operations, listing trust restoration (CMC/CoinGecko), exchange/MM BD outreach, and technical SEO across Topi AI, U-Pay/U-Card, U-Wallet, U-Rewards & U-Dex.',
     miniMetrics: [
       { value: '9.1% ER', label: '219.3K Engagements' },
       { value: '-50%', label: 'Bounce Rate Drop' },
-      { value: '5.5K+', label: 'Discord Community' }
+      { value: '5,529+', label: 'Discord Community' }
     ],
-    challenge: 'Despite an ambitious multi-product PayFi suite (AI Assistant, Native Token, Wallet, Rewards & DEX), the brand suffered from generic low-engagement social posts, inaccurate CoinMarketCap/CoinGecko data, 84.84% bounce rate, 3-second average visits, and 70+ oversized images.',
+    challenge: 'Despite an ambitious multi-product PayFi suite (Topi AI, U-Pay & U-Card, U-Wallet, U-Rewards & U-Dex), the brand suffered from generic low-engagement social posts, inaccurate CoinMarketCap/CoinGecko data, 84.84% bounce rate, 3-second average visits, and 70+ oversized images.',
     strategy: [
-      'Living Brand & Social Psychology: Replaced generic promo posts with high-contrast 60/40 visual storytelling, short-form video, and Link-in-Reply distribution reaching 2.4M impressions, 57.5K reposts & 9.1% engagement rate.',
+      'Living Brand & Social Psychology: Replaced generic promo posts with high-contrast 60/40 visual storytelling, infographics, short-form video, and Link-in-Reply distribution reaching 2.4M impressions, 57.5K reposts & 9.1% engagement rate.',
       'Discord & Telegram Operations: Architected server channels, moderation workflows, announcement calendars, AMA activations, and winner verification tickets scaling Discord from ~2K to 5,529+ members.',
       'Ecosystem Trust & BD Outreach: Corrected inaccurate token listings across CoinMarketCap, CoinGecko & 10+ directories while conducting outreach to exchanges, market makers, AMA hosts & Web3 partners.',
       'Search-First Technical Rebuild: Converted 70+ images to WebP, deferred JS, cut load times from 3.2s to 1.5s, and lifted average visit duration from 0:03 to 3:15 (+6,000%).'
@@ -155,22 +156,95 @@ const CASE_STUDIES = [
       { metric: 'X / Twitter Impressions & ER', before: 'Low Reach', after: '2.4M impr. • 9.1% ER', delta: '219.3K Actions' },
       { metric: 'Reposts / Likes / Replies', before: 'Minimal', after: '57.5K / 47.4K / 6.4K', delta: 'High Signal' },
       { metric: 'Discord Community Members', before: '~2,000', after: '5,529+', delta: '+150%' },
+      { metric: 'TaskOn & Galxe Quest Scale', before: 'Baseline', after: '52.4K+ TaskOn • 21.2K Galxe', delta: '11.3x Co-Marketing' },
       { metric: 'Website Visitors (6–8 wks)', before: '277', after: '651', delta: '+140%' },
       { metric: 'Bounce Rate', before: '84.84%', after: '34.87%', delta: '-50% Drop' },
       { metric: 'Average Visit Duration', before: '00:00:03', after: '00:03:15', delta: '+6,000%' },
       { metric: 'Page Load Speed', before: '3.2s', after: '1.5s', delta: '2x Faster' },
       { metric: 'Ecosystem Listings', before: 'Inaccurate', after: 'CMC, CoinGecko + 10+ Fixed', delta: 'Trust Restored' }
     ],
-    tools: ['X / Twitter Psychology', 'Discord Architecture', 'Telegram Ops', 'BD & Partner Outreach', 'Screaming Frog', 'Semrush', 'CMC / CoinGecko']
+    tools: ['Figma & Canva', 'X / Twitter Psychology', 'Discord Architecture', 'Telegram Ops', 'Galxe & TaskOn', 'BD & Partner Outreach', 'Screaming Frog', 'Semrush', 'CMC / CoinGecko']
+  },
+  {
+    id: 'paid-marketing-kol-engine',
+    client: '6-Channel Paid Ads & KOL Launch Campaigns',
+    industry: 'Meta • X • LinkedIn • Google • Telegram • Reddit + KOLs',
+    category: 'social-paid',
+    categories: ['social-paid', 'web3-community', 'fintech-saas'],
+    tagClass: 'tag-gold',
+    tagLabel: 'Paid Marketing • KOL Campaigns • CRO',
+    period: 'Multi-Brand Acquisition (2020–2026)',
+    role: 'Paid Acquisition & KOL Campaign Lead',
+    featured: true,
+    headline: '5M+ KOL Launch Impressions, +200% Engagement Lift & -25% Paid CAC Across 6 Ad Networks',
+    heroStat: '6 Channels',
+    heroStatLabel: 'Facebook • X • LinkedIn • Google • Telegram • Reddit Ads + KOL Ops',
+    summary: 'Architected performance-tracked paid acquisition funnels and crypto/B2B KOL launch campaigns across 6 ad platforms — pairing thumb-stopping creative tests with CAPI/GA4 attribution and BOFU landing page CRO.',
+    miniMetrics: [
+      { value: '5M+', label: 'KOL Launch Reach' },
+      { value: '-25% CAC', label: '+89% Campaign CVR' },
+      { value: '+200%', label: 'Engagement Lift' }
+    ],
+    challenge: 'Founders routinely burn budgets on disconnected ad creatives, unvetted KOLs with inflated followers, and broken attribution — leading to soaring CAC and zero visibility into which channel actually produces paying users.',
+    strategy: [
+      'Facebook & Instagram (Meta Ads): Full-funnel prospecting, lookalikes, Reels & carousel hook testing, and retargeting sequences backed by Meta Pixel + Conversions API (CAPI).',
+      'Twitter / X, Telegram & Reddit Ads: High-signal promoted threads, follower lookalikes, channel-targeted Telegram Sponsored Messages & Mini-App funnels, plus authentic subreddit conversation ads.',
+      'LinkedIn & Google Ads: B2B ABM Thought Leader Ads & Lead Gen Forms for founders/VCs alongside commercial Google Search, Performance Max & YouTube hooks with strict negative-keyword hygiene.',
+      'KOL & Influencer Marketing: Vetted creator rosters across X, YouTube & Telegram (English, Bangla, Hindi, Tamil & Telugu) — driving 5M+ launch-week impressions and +200% engagement for Epik Prime & Web3 launches.'
+    ],
+    metricsTable: [
+      { metric: 'Paid Acquisition Channels', before: 'Siloed Spend', after: 'Meta, X, LinkedIn, Google, TG & Reddit', delta: '6-Channel Funnel' },
+      { metric: 'KOL Week-1 Launch Reach (Epik)', before: 'Pre-Launch', after: '5M+ Launch Impressions', delta: '+200% Social ER' },
+      { metric: 'Regional Acquisition (CoinField)', before: 'High Paid CAC', after: '1,100+ leads • 600+ signups', delta: '-25% CAC / +89% CVR' },
+      { metric: 'Travel Venture Campaigns (Holidayz)', before: 'Offline Only', after: '100+ paying clients • $100K+ USD', delta: '80% MoM Growth' },
+      { metric: 'Attribution & Creative Testing', before: 'Untracked', after: 'Server-Side GTM + CAPI + GA4', delta: 'Full ROAS Clarity' }
+    ],
+    tools: ['Meta Ads Manager', 'X Ads', 'LinkedIn Campaign Manager', 'Google Ads', 'Telegram Ads', 'Reddit Ads', 'GA4 & Server GTM', 'KOL Vetting & Tracking']
+  },
+  {
+    id: 'taquant-bd-vc-relations',
+    client: 'TA Quant (taquant.com) & Strategic Partnerships',
+    liveUrl: 'https://www.taquant.com',
+    industry: 'Quantitative Trading • Multi-Agent AI • Venture Capital',
+    category: 'web3-community',
+    categories: ['web3-community', 'fintech-saas'],
+    tagClass: 'tag-gold',
+    tagLabel: 'Business Development • VC Relations',
+    period: 'BD & Institutional Growth (2022–2026)',
+    role: 'Business Development & VC Relations Lead',
+    featured: false,
+    headline: 'Building Direct VC Pipelines, Liquidity Alliances & +70% B2B Partner Network Expansion',
+    heroStat: '+70%',
+    heroStatLabel: 'Partner Network Growth • Institutional VC, Exchange & MM Deal Flow',
+    summary: 'Led Business Development and Venture Capital relations for TA Quant (institutional crypto quantitative trading & multi-agent AI), alongside exchange/MM outreach for U-topia and +70% B2B partner expansion at Holidayz Ltd.',
+    miniMetrics: [
+      { value: 'VC & Funds', label: 'Direct Investor Pipeline' },
+      { value: '-30% Cost', label: 'B2B Negotiations' },
+      { value: '$100K+ USD', label: '9-Mo Venture Revenue' }
+    ],
+    challenge: 'Technical quant teams and early Web3 protocols often struggle to translate deep engineering advantages into investor-ready narratives, institutional liquidity relationships, and revenue-generating B2B partnerships.',
+    strategy: [
+      'Venture Capital Relations (TA Quant): Built targeted outreach pipelines to Web3 VCs, angel syndicates, and strategic funds backed by crisp institutional pitch narratives and founder-level intros.',
+      'Exchange, Market-Maker & Ecosystem BD: Negotiated co-marketing quests (generating 48,175 participants), AMA partnerships, and listing accuracy across CMC, CoinGecko & 10+ directories.',
+      'Commercial B2B Scaling (Holidayz Ltd.): Co-founded a 45-person operation, expanded airline/hotel supplier partnerships by +70% in 3 months, cut procurement costs by 30%, and drove $100K+ USD revenue in 9 months.'
+    ],
+    metricsTable: [
+      { metric: 'TA Quant VC & Partner Pipeline', before: 'Outbound Gap', after: 'Active Web3 VC, MM & Ecosystem Flow', delta: 'Institutional Positioning' },
+      { metric: 'Co-Marketing Quest Multiplier', before: '4,256 Solo', after: '48,175 Co-Marketed Participants', delta: '11.3x Partner Lift' },
+      { metric: 'B2B Supplier Network (Holidayz)', before: 'Baseline', after: '+70% Partners in 3 Months', delta: '-30% Procurement Cost' },
+      { metric: 'Venture Revenue (Holidayz)', before: '$0 Launch', after: '$100K+ USD in 9 Months', delta: '80% MoM Growth' }
+    ],
+    tools: ['VC Outreach & CRM', 'Pitch & Narrative Decks', 'LinkedIn & Telegram BD', 'Exchange & MM Relations', 'Co-Marketing Alliances', 'Notion & HubSpot']
   },
   {
     id: 'web3-quest-activation',
-    client: 'PayFi Web3 Quest & Staking Activation',
+    client: 'U-topia Quest & On-Chain Staking Activation',
+    liveUrl: 'https://u-topia.com',
     industry: 'Web3 • Galxe, TaskOn & Zealy Funnels',
     category: 'web3-community',
-    categories: ['web3-community'],
+    categories: ['web3-community', 'social-paid'],
     tagClass: 'tag-blue',
-    tagLabel: 'Community • Quests • BD',
+    tagLabel: 'Community • Quests • Co-Marketing',
     period: 'Multi-Campaign Sprint (2025)',
     role: 'Campaign Architect & Community Lead',
     featured: false,
@@ -237,38 +311,38 @@ const CASE_STUDIES = [
   },
   {
     id: 'social-exchange-growth',
-    client: 'Web3 Exchanges, Media & Social Framework',
-    industry: 'Crypto Exchanges • Media • NFT Ecosystems',
-    category: 'web3-community',
-    categories: ['web3-community', 'fintech-saas'],
+    client: 'Social Media Design, Content & Exchange Scaling',
+    industry: 'Infographics • Short-Form Video • Exchanges & Media',
+    category: 'social-paid',
+    categories: ['social-paid', 'web3-community'],
     tagClass: 'tag-gold',
-    tagLabel: 'Social • Community • BD',
-    period: '2018 – 2025 Leadership Track Record',
-    role: 'Head of Growth / Regional Growth Manager',
+    tagLabel: 'Social Design • Content • Community',
+    period: '2018 – 2026 Track Record',
+    role: 'Social Media Lead, Content Strategist & Head of Growth',
     featured: false,
-    headline: '300K+ Community Architecture, 60/40 Social Psychology & Multi-Exchange Regional Scaling',
-    heroStat: '300K+',
-    heroStatLabel: 'Web3 Community Scale • +300% Visibility • -25% Paid CAC',
-    summary: 'Developed a psychology-driven social media framework (60/40 visual rule, Link-in-Reply 2.5x–4x organic reach lift) alongside senior growth roles at AdsCrypto, Epik Prime, CoinField, Sologenic, WenX Pro & Wolfpackbot.',
+    headline: '10M+ Impressions, 500K+ Followers, 2K+ Avg Likes & 100+ Shipped Social Campaigns',
+    heroStat: '10M+',
+    heroStatLabel: 'Impressions Gained • 500K+ Followers • 300K+ Community • 100+ Posts',
+    summary: 'Built high-clarity infographics, short-form video hooks, and 60/40 social content systems (2.5x–4x Link-in-Reply lift) across AdsCrypto, Epik Prime, CoinField, Sologenic, WenX Pro & Wolfpackbot.',
     miniMetrics: [
-      { value: '2.5x–4x', label: 'Link-in-Reply Lift' },
-      { value: '+300%', label: 'Organic Reach' },
-      { value: 'DA 20→46', label: 'Authority Lift' }
+      { value: '500K+', label: 'Followers Scaled' },
+      { value: '2K+', label: 'Avg Likes / Post' },
+      { value: '100+', label: 'Posts Shipped' }
     ],
-    challenge: 'Crypto and tech audiences suffer from extreme ad blindness and low trust. Generic product posts fail across X, LinkedIn, and Telegram, while global exchanges face steep paid acquisition costs in emerging markets.',
+    challenge: 'Crypto, FinTech, and tech audiences suffer from extreme feed fatigue. Generic product announcements get scrolled past in a second, while complex tokenomics and data stories fail unless someone understands them instantly.',
     strategy: [
-      '60/40 Visual Psychology & Copy System: High-contrast hooks (+42% CTR on title cards, +150–200% engagement on annotated product visuals), platform-native word budgets (X 15–40w, LinkedIn 150–250w cliffhanger), and Link-in-Reply reach preservation.',
-      'AdsCrypto (Co-Founder & Head of Growth): Scaled monthly organic traffic 10x (1K → 10K) and resolved 98% of technical SEO barriers across 50+ long-form editorial articles.',
-      'Exchange & NFT Growth (Epik Prime, CoinField, Sologenic, WenX Pro, Wolfpackbot): Grew Epik Telegram 15K → 40K (5M+ launch impressions), cut CoinField CAC by 25% (+89% CVR, zero ad spend), lifted Sologenic visibility +300%, and raised Wolfpackbot DA from 20 to 46.'
+      'Social Media Design & Infographics: Crafted data-first carousels and 60/40 visual hooks in Figma, Illustrator, Photoshop & Canva (+42% CTR on title cards, +150–200% engagement on annotated visuals, 2K+ average likes per post).',
+      'Content Writing & Link-in-Reply Loops: Authored 50+ long-form editorial articles (AdsCrypto 1K → 10K monthly traffic), executive LinkedIn ghostwriting, and platform-native X threads preserving 2.5x–4x organic reach.',
+      'Exchange & Community Growth (Epik Prime, Sologenic, CoinField, WenX Pro, Wolfpackbot): Scaled Epik Telegram 15K → 40K, lifted Sologenic visibility +300%, grew WenX Pro Instagram 0 → 11K (33% platform traffic), and lifted Wolfpackbot DA 20 → 46.'
     ],
     metricsTable: [
-      { metric: 'AdsCrypto Organic Traffic', before: '1,000 / mo', after: '10,000 / mo (+150% vis.)', delta: '98% Tech Fixed' },
+      { metric: 'Total Social & Content Reach', before: 'Baseline', after: '10M+ Impr. • 500K+ Followers', delta: '2K+ Avg Likes' },
+      { metric: 'AdsCrypto Content & SEO', before: '1,000 / mo', after: '10,000 / mo (50+ articles)', delta: '10x Traffic' },
       { metric: 'Sologenic Organic Visibility', before: 'Baseline', after: '+300% GSC Impressions', delta: '+300%' },
-      { metric: 'CoinField (India & BD)', before: 'High Paid CAC', after: '1,100+ leads • 600+ signups', delta: '-25% CAC / +89% CVR' },
-      { metric: 'Epik Prime Community & Launch', before: '15,000 TG', after: '40,000 TG • 5M+ impr.', delta: '+200% Social ER' },
+      { metric: 'WenX Pro Social & Regional', before: '0 IG Followers', after: '11K IG • 33% Platform Traffic', delta: '4 Markets' },
       { metric: 'Wolfpackbot Authority', before: 'DA 20', after: 'DA 46 (4 months)', delta: '+130% DA' }
     ],
-    tools: ['X / Twitter Psychology', 'LinkedIn & Telegram Funnels', 'KOL & Influencer BD', 'Ahrefs & Moz', 'Content Systems']
+    tools: ['Figma', 'Illustrator', 'Photoshop', 'Canva', 'CapCut & Runway', 'Midjourney', 'Claude & ChatGPT', 'X / LinkedIn Systems']
   }
 ];
 
@@ -291,8 +365,10 @@ function buildCaseCardHTML(cs) {
           <span class="case-period">${cs.period}</span>
         </div>
 
-        <div style="font-size: 0.8rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 4px;">
-          ${cs.client} <span style="color: var(--text-dark); font-weight: 400;">• ${cs.industry}</span>
+        <div style="font-size: 0.8rem; color: var(--primary-dark); font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <span>${cs.client}</span>
+          <span style="color: var(--text-dark); font-weight: 400;">• ${cs.industry}</span>
+          ${cs.liveUrl ? `<a href="${cs.liveUrl}" target="_blank" rel="noopener" style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--secondary); text-decoration: underline;">Visit Site ↗</a>` : ''}
         </div>
         <h3 style="font-size: 1.28rem; line-height: 1.25; margin-bottom: 0.65rem;">${cs.headline}</h3>
         <p style="font-size: 0.91rem; line-height: 1.65;">${cs.summary}</p>
